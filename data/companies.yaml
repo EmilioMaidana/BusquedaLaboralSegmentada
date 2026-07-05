@@ -1,0 +1,180 @@
+# Lista semilla de empresas target.
+# `token` es el slug que aparece en la URL pública del board de cada ATS:
+#   - Greenhouse: https://job-boards.greenhouse.io/{token}                -> boards-api.greenhouse.io/v1/boards/{token}/jobs
+#   - Lever:      https://jobs.lever.co/{token}                          -> api.lever.co/v0/postings/{token}
+#   - Ashby:      https://jobs.ashbyhq.com/{token}                       -> api.ashbyhq.com/posting-api/job-board/{token}
+# Las 6 empresas de abajo fueron verificadas manualmente (30-jun-2026): cada endpoint
+# responde 200 con postings activos reales.
+# companies.yaml — empresas target para fetch-jobs
+# ---------------------------------------------------------------------------
+# BLOQUE 1: tokens VERIFICADOS contra una lista mantenida de slugs de ATS.
+#           Alta confianza de que existen. Si alguno no trae ofertas, es que
+#           esa empresa no tiene vacantes abiertas ahora, no que el token esté mal.
+# BLOQUE 2 (abajo): 'A CONFIRMAR' — slugs de mejor esfuerzo para empresas LATAM/ES
+#           que no estaban en la lista. Corré fetch-jobs y borrá las que fallen.
+#
+# Cómo encontrar un token: es el slug de la URL del board público de la empresa:
+#   boards.greenhouse.io/{token}  ·  jobs.lever.co/{token}  ·  jobs.ashbyhq.com/{token}
+#
+# Nota ES: muchas startups LATAM/España publican sus vacantes EN INGLÉS incluso para
+#   roles en la región. Tus CVs -es van a matchear sobre todo con empresas que
+#   realmente postean en español; el grueso del volumen lo van a traer tus CVs -en.
+# ---------------------------------------------------------------------------
+
+# ===== GREENHOUSE — global / remote-friendly (72) =====
+- { name: "Affirm", ats: greenhouse, token: "affirm" }
+- { name: "Airbyte", ats: greenhouse, token: "airbyte" }
+- { name: "Airtable", ats: greenhouse, token: "airtable" }
+- { name: "Amplitude", ats: greenhouse, token: "amplitude" }
+- { name: "Andela", ats: greenhouse, token: "andela" }
+- { name: "Anthropic", ats: greenhouse, token: "anthropic" }
+- { name: "Asana", ats: greenhouse, token: "asana" }
+- { name: "Automattic", ats: greenhouse, token: "automatticcareers" }
+- { name: "Benchling", ats: greenhouse, token: "benchling" }
+- { name: "Bitpanda", ats: greenhouse, token: "bitpanda" }
+- { name: "Brex", ats: greenhouse, token: "brex" }
+- { name: "Calendly", ats: greenhouse, token: "calendly" }
+- { name: "Checkr", ats: greenhouse, token: "checkr" }
+- { name: "Chime", ats: greenhouse, token: "chime" }
+- { name: "Circle", ats: greenhouse, token: "circle" }
+- { name: "CircleCI", ats: greenhouse, token: "circleci" }
+- { name: "Cloudflare", ats: greenhouse, token: "cloudflare" }
+- { name: "CockroachLabs", ats: greenhouse, token: "cockroachlabs" }
+- { name: "Coinbase", ats: greenhouse, token: "coinbase" }
+- { name: "Databricks", ats: greenhouse, token: "databricks" }
+- { name: "Datadog", ats: greenhouse, token: "datadog" }
+- { name: "Discord", ats: greenhouse, token: "discord" }
+- { name: "DoorDash", ats: greenhouse, token: "doordash" }
+- { name: "Dropbox", ats: greenhouse, token: "dropbox" }
+- { name: "Elastic", ats: greenhouse, token: "elastic" }
+- { name: "Figma", ats: greenhouse, token: "figma" }
+- { name: "Fivetran", ats: greenhouse, token: "fivetran" }
+- { name: "Flexport", ats: greenhouse, token: "flexport" }
+- { name: "Gemini", ats: greenhouse, token: "gemini" }
+- { name: "GitLab", ats: greenhouse, token: "gitlab" }
+- { name: "GoCardless", ats: greenhouse, token: "gocardless" }
+- { name: "Gong", ats: greenhouse, token: "gongio" }
+- { name: "Grammarly", ats: greenhouse, token: "grammarly" }
+- { name: "Gusto", ats: greenhouse, token: "gusto" }
+- { name: "HashiCorp", ats: greenhouse, token: "hashicorp" }
+- { name: "Hotjar", ats: greenhouse, token: "hotjar" }
+- { name: "Instacart", ats: greenhouse, token: "instacart" }
+- { name: "Loom", ats: greenhouse, token: "loominc" }
+- { name: "Marqeta", ats: greenhouse, token: "marqeta" }
+- { name: "Mercury", ats: greenhouse, token: "mercury" }
+- { name: "Mixpanel", ats: greenhouse, token: "mixpanel" }
+- { name: "MongoDB", ats: greenhouse, token: "mongodb" }
+- { name: "Netlify", ats: greenhouse, token: "netlify" }
+- { name: "Notion", ats: greenhouse, token: "notion" }
+- { name: "OpenAI", ats: greenhouse, token: "openai" }
+- { name: "Pinterest", ats: greenhouse, token: "pinterest" }
+- { name: "Pleo", ats: greenhouse, token: "pleo" }
+- { name: "Postman", ats: greenhouse, token: "postman" }
+- { name: "Ramp", ats: greenhouse, token: "ramp" }
+- { name: "Reddit", ats: greenhouse, token: "reddit" }
+- { name: "Remote", ats: greenhouse, token: "remotecom" }
+- { name: "Retool", ats: greenhouse, token: "retool" }
+- { name: "RevenueCat", ats: greenhouse, token: "revenuecat" }
+- { name: "Robinhood", ats: greenhouse, token: "robinhood" }
+- { name: "Runway", ats: greenhouse, token: "runwayml" }
+- { name: "Samsara", ats: greenhouse, token: "samsara" }
+- { name: "Scale", ats: greenhouse, token: "scaleai" }
+- { name: "Sentry", ats: greenhouse, token: "sentry" }
+- { name: "Snyk", ats: greenhouse, token: "snyk" }
+- { name: "SoFi", ats: greenhouse, token: "sofi" }
+- { name: "Squarespace", ats: greenhouse, token: "squarespace" }
+- { name: "Stripe", ats: greenhouse, token: "stripe" }
+- { name: "Supabase", ats: greenhouse, token: "supabase" }
+- { name: "Toast", ats: greenhouse, token: "toast" }
+- { name: "Together", ats: greenhouse, token: "togetherai" }
+- { name: "Turing", ats: greenhouse, token: "turing" }
+- { name: "Twilio", ats: greenhouse, token: "twilio" }
+- { name: "Vanta", ats: greenhouse, token: "vanta" }
+- { name: "Vercel", ats: greenhouse, token: "vercel" }
+- { name: "Webflow", ats: greenhouse, token: "webflow" }
+- { name: "Wise", ats: greenhouse, token: "transferwise" }
+- { name: "Zapier", ats: greenhouse, token: "zapier" }
+
+# ----- GREENHOUSE — LATAM / España (13) -----
+- { name: "Bitso", ats: greenhouse, token: "bitso" }
+- { name: "Cabify", ats: greenhouse, token: "cabify" }
+- { name: "Clara", ats: greenhouse, token: "clara" }
+- { name: "Cobre", ats: greenhouse, token: "cobre" }
+- { name: "Merama", ats: greenhouse, token: "merama" }
+- { name: "Miro", ats: greenhouse, token: "realtimeboardglobal" }
+- { name: "Mural", ats: greenhouse, token: "mural" }
+- { name: "Nubank", ats: greenhouse, token: "nubank" }
+- { name: "Pomelo", ats: greenhouse, token: "pomelo" }
+- { name: "Preply", ats: greenhouse, token: "preply" }
+- { name: "Satellogic", ats: greenhouse, token: "satellogic" }
+- { name: "TravelPerk", ats: greenhouse, token: "travelperk" }
+- { name: "Typeform", ats: greenhouse, token: "typeform" }
+
+# ===== LEVER — global / remote-friendly (10) =====
+- { name: "15Five", ats: lever, token: "15five" }
+- { name: "Capchase", ats: lever, token: "capchase" }
+- { name: "Confluent", ats: lever, token: "confluent" }
+- { name: "dbtLabs", ats: lever, token: "dbtlabs" }
+- { name: "Gopuff", ats: lever, token: "gopuff" }
+- { name: "Kraken", ats: lever, token: "kraken" }
+- { name: "Palantir", ats: lever, token: "palantir" }
+- { name: "Pipedrive", ats: lever, token: "pipedrive" }
+- { name: "Plaid", ats: lever, token: "plaid" }
+- { name: "Toptal", ats: lever, token: "toptal" }
+
+# ----- LEVER — LATAM / España (10) -----
+- { name: "Aleph", ats: lever, token: "aleph" }
+- { name: "dLocal", ats: lever, token: "dlocal" }
+- { name: "Fintual", ats: lever, token: "fintual" }
+- { name: "Jeeves", ats: lever, token: "tryjeeves" }
+- { name: "JobandTalent", ats: lever, token: "jobandtalent" }
+- { name: "NotCo", ats: lever, token: "thenotcompany" }
+- { name: "Qonto", ats: lever, token: "qonto" }
+- { name: "Rappi", ats: lever, token: "rappi" }
+- { name: "Truora", ats: lever, token: "truora" }
+- { name: "Xepelin", ats: lever, token: "xepelin" }
+
+# ===== ASHBY — global / remote-friendly (15) =====
+- { name: "Ashby", ats: ashby, token: "ashby" }
+- { name: "Baseten", ats: ashby, token: "baseten" }
+- { name: "Browserbase", ats: ashby, token: "browserbase" }
+- { name: "Buffer", ats: ashby, token: "buffer" }
+- { name: "Census", ats: ashby, token: "census" }
+- { name: "Clerk", ats: ashby, token: "clerk" }
+- { name: "Cursor", ats: ashby, token: "cursor" }
+- { name: "Deel", ats: ashby, token: "deel" }
+- { name: "Linear", ats: ashby, token: "linear" }
+- { name: "Modal", ats: ashby, token: "modal" }
+- { name: "Monte Carlo", ats: ashby, token: "montecarlodata" }
+- { name: "Personio", ats: ashby, token: "personio" }
+- { name: "PostHog", ats: ashby, token: "posthog" }
+- { name: "Replicate", ats: ashby, token: "replicate" }
+- { name: "Resend", ats: ashby, token: "resend" }
+
+# ----- ASHBY — LATAM / España (3) -----
+- { name: "Addi", ats: ashby, token: "addi" }
+- { name: "Belvo", ats: ashby, token: "belvo" }
+- { name: "Voicemod", ats: ashby, token: "voicemod" }
+
+# ===========================================================================
+# BLOQUE 2 — A CONFIRMAR (slugs no verificados; correr fetch-jobs y podar fallos)
+# ===========================================================================
+- { name: "Buenbit", ats: ashby, token: "buenbit" }   # verificar
+- { name: "Genially", ats: ashby, token: "genially" }   # verificar
+- { name: "Lemon", ats: ashby, token: "lemon-cash" }   # verificar
+- { name: "Prometeo", ats: ashby, token: "prometeo" }   # verificar
+- { name: "Seedtag", ats: ashby, token: "seedtag" }   # verificar
+- { name: "Clip", ats: greenhouse, token: "payclip" }   # verificar
+- { name: "Domestika", ats: greenhouse, token: "domestika" }   # verificar
+- { name: "Factorial", ats: greenhouse, token: "factorial" }   # verificar
+- { name: "Glovo", ats: greenhouse, token: "glovo" }   # verificar
+- { name: "Habi", ats: greenhouse, token: "habi" }   # verificar
+- { name: "Increase", ats: greenhouse, token: "increasecard" }   # verificar
+- { name: "Kavak", ats: greenhouse, token: "kavak" }   # verificar
+- { name: "Konfío", ats: greenhouse, token: "konfio" }   # verificar
+- { name: "Nowports", ats: greenhouse, token: "nowports" }   # verificar
+- { name: "Wallbox", ats: greenhouse, token: "wallbox" }   # verificar
+- { name: "Ripio", ats: lever, token: "ripio" }   # verificar
+- { name: "Tiendanube", ats: lever, token: "tiendanube" }   # verificar
+- { name: "Ualá", ats: lever, token: "uala" }   # verificar
+
